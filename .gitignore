@@ -1,7 +1,8 @@
-_ref/
-node_modules/
-shots/
 *.log
 *.py
 BRIEF.md
+BRIEF2.md
 REVISION.md
+_ref/
+node_modules/
+shots/

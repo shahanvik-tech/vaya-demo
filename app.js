@@ -1,3 +1,4 @@
+import { renderInvestor, setupInvestor } from './investor/ui.js';
 import { countries, countryDossiers, ROUTES, WHM, EU } from './data/countries.js';
 import { jobs } from './data/jobs.js';
 import {
@@ -402,6 +403,7 @@ function render(focus = true) {
     else if (section === 'assistant') markup = assistantView();
     else if (section === 'tracker') markup = trackerView();
     else if (section === 'match') markup = matchPage();
+    else if (section === 'investor') markup = renderInvestor(id, new URLSearchParams(query).get('step'));
     else markup = missing();
     main.innerHTML = markup;
     const heading = main.querySelector('h1');
@@ -421,7 +423,8 @@ function render(focus = true) {
     if (main.querySelector('#kanban')) setupTracker();
     if (main.querySelector('#chat-form')) stopAssistant = setupAssistant(new URLSearchParams(query));
     if (main.querySelector('#save-job')) setupSave(job);
-    setupRows();
+    if (section === 'investor') setupInvestor(main, id);
+    else setupRows();
     stopMotion = activateMotion(main);
   }
   transition?.skipTransition();

@@ -664,3 +664,111 @@ button:disabled { cursor: default; box-shadow: none; opacity: .65; transform: no
   .carousel .route-card:is(:hover, :focus-within), .carousel .route-card:is(:hover, :focus-within) + .route-card,
   .carousel .route-card:has(+ .route-card:is(:hover, :focus-within)), .button:hover, .button:active { transform: none; }
 }
+
+/* Investor demo: existing paper, stamp and boarding-board system */
+.investor .page-board .tag { position: relative; margin-top: 14px; white-space: normal; }
+.inv-stepper {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(max-content, 1fr));
+  overflow-x: auto;
+  gap: 5px;
+  margin: 20px 0 12px;
+  padding: 5px 5px 10px;
+  scroll-snap-type: x proximity;
+}
+.inv-stepper a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  scroll-snap-align: start;
+}
+.inv-stepper a:hover { text-decoration: underline; }
+.inv-stepper strong { color: var(--rust-text); }
+.inv-stepper a[aria-current], .inv-line li[aria-current], .investor button[aria-pressed="true"] { background: var(--green); }
+.inv-content { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; overflow-wrap: anywhere; }
+.inv-content .section-title { margin: 10px 0 0; text-align: left; }
+.inv-content h2 { font-size: clamp(18px, 2.1vw, 25px); line-height: 1.25; }
+.inv-content h3 { font-size: 16px; line-height: 1.4; }
+.inv-content h4 { margin: 12px 0 4px; }
+.inv-content :is(ul, ol) { padding-inline-start: 22px; }
+.inv-content p + p { margin-top: 6px; }
+.inv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; min-width: 0; }
+.inv-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inv-panel { min-width: 0; padding: clamp(13px, 2vw, 22px); }
+.inv-panel > :is(h2, h3, h4, p, details, .inv-actions, .inv-grid, .inv-check) + :is(h3, p, details, .inv-actions, .inv-grid, .inv-check, .inv-pathway) { margin-top: 10px; }
+.inv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.inv-actions .button { text-align: center; }
+.inv-tools { margin-bottom: 10px; }
+.inv-status:not(:empty) {
+  width: fit-content;
+  margin: 12px 0;
+  padding: 5px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}
+.investor .tag { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.investor form { margin-top: 12px; }
+.investor form > * + * { margin-top: 12px; }
+.investor form[data-form="filters"] { align-items: end; }
+.investor form[data-form="filters"] > * { margin: 0; }
+.investor fieldset { min-width: 0; padding: 8px 10px; border: 1px solid var(--ink); }
+.investor .inv-check { display: flex; align-items: center; min-height: 44px; gap: 8px; cursor: pointer; }
+.investor .inv-check input { flex: 0 0 auto; width: 18px; height: 18px; min-height: 0; accent-color: var(--ink); }
+.inv-chip { padding: 0 8px; border: 1px solid var(--ink); border-radius: var(--radius); }
+.inv-chip:has(input:checked) { background: var(--green); }
+.investor button:disabled { opacity: .65; cursor: default; transform: none; }
+.inv-pathway { margin-block: 10px; padding-top: 12px; border-top: 1px solid var(--ink); }
+.inv-pathway > p { margin-top: 8px; }
+.inv-checks li { margin-block: 7px; }
+.inv-assessment[data-status="Appears eligible"] { background: var(--green); }
+.inv-assessment[data-status="Professional review required"] { background: var(--ink); color: var(--paper); }
+.inv-assessment[data-status="Potential eligibility barrier"] { color: var(--rust-text); border-color: var(--rust-text); }
+.inv-top { grid-auto-columns: minmax(220px, 1fr); }
+.inv-top button { align-self: start; margin-top: auto; }
+.inv-top p:last-of-type { margin-bottom: 12px; }
+.inv-tasks { margin-top: 8px; }
+.inv-tasks label { padding-block: 4px; border-bottom: 1px solid var(--panel-strong); }
+.investor .inv-kanban { grid-template-columns: repeat(8, minmax(245px, 1fr)); overflow-x: auto; padding: 6px 6px 14px; }
+.inv-kanban h2 { font-size: 16px; }
+.inv-kanban select { margin-bottom: 6px; }
+.inv-kanban .tracker-card label { margin-top: 8px; }
+.inv-line, .inv-content .inv-line { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; list-style: none; }
+.inv-line li { padding: 5px 8px; border: 2px solid var(--ink); border-radius: var(--radius); font-size: 12px; }
+.inv-lineage li { position: relative; margin-right: 15px; }
+.inv-lineage li:not(:last-child)::after { position: absolute; left: calc(100% + 5px); content: "→"; }
+.inv-evidence section, .inv-metric, .inv-record div { padding-block: 8px; border-bottom: 1px solid var(--ink); }
+.inv-record { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+.inv-content dt { font-weight: 800; }
+.inv-content dd { margin: 2px 0 0; }
+.inv-content .inv-script { display: grid; gap: 16px; margin: 0; }
+.inv-script li::marker { color: var(--rust-text); font-weight: 800; }
+.investor > .section > .flight { margin: 20px auto 0; }
+
+@media (min-width: 841px) and (max-width: 960px) {
+  .header-inner { gap: 10px; padding-inline: 16px; }
+  .site-nav { gap: 8px; }
+  .site-nav .button { padding-inline: 9px; }
+}
+@media (max-width: 850px) {
+  .inv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .inv-grid, .inv-record, .investor .inv-kanban { grid-template-columns: minmax(0, 1fr); }
+  .investor .inv-kanban { overflow: visible; }
+  .inv-kanban .lane { min-height: auto; }
+  .inv-stepper a { padding-inline: 12px; }
+  .inv-content .inv-script { padding-inline-start: 17px; }
+}

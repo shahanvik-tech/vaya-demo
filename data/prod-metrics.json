@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "status": "not yet verified",
+  "generatedAt": null,
+  "verifiedBy": null,
+  "note": "Another worker will supply verified production numbers. Until then every value reads not yet verified.",
+  "groups": [
+    {
+      "id": "supply",
+      "label": "Supply",
+      "metrics": [
+        {
+          "id": "active_jobs",
+          "label": "Total active jobs",
+          "definition": "Open job listings in the production index.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "unique_employers",
+          "label": "Unique employers",
+          "definition": "Distinct employers associated with active listings.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "live_employer_feeds",
+          "label": "Live employer feeds",
+          "definition": "Employer feeds currently syncing into production.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "jobs_by_country",
+          "label": "Jobs by country",
+          "definition": "Active listings grouped by destination country.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "internship_vs_full_time",
+          "label": "Internship vs full-time",
+          "definition": "Active listings grouped by employment type.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "explicit_sponsorship",
+          "label": "Explicit sponsorship listings",
+          "definition": "Active listings that explicitly offer sponsorship.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "historical_sponsorship",
+          "label": "Historically sponsorship-friendly employers",
+          "definition": "Employers with documented prior international hires.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "unknown_sponsorship",
+          "label": "Unknown sponsorship listings",
+          "definition": "Active listings without enough evidence to classify sponsorship.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "refreshed_24h",
+          "label": "Listings refreshed in last 24 hours",
+          "definition": "Active listings refreshed within the latest 24-hour reporting window.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "demand",
+      "label": "Demand",
+      "metrics": [
+        {
+          "id": "registered_candidates",
+          "label": "Registered candidates",
+          "definition": "Distinct candidate accounts created in production.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "weekly_active_users",
+          "label": "Weekly active users",
+          "definition": "Distinct users with qualifying activity in the reporting week.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "monthly_active_users",
+          "label": "Monthly active users",
+          "definition": "Distinct users with qualifying activity in the reporting month.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "completed_profiles",
+          "label": "Completed profiles",
+          "definition": "Candidate profiles with all required fields completed.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "saved_jobs",
+          "label": "Saved jobs",
+          "definition": "Candidate and job pairs with an active save.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "candidates_by_destination",
+          "label": "Candidates by destination",
+          "definition": "Candidates grouped by their selected destinations.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "candidates_by_university",
+          "label": "Candidates by university",
+          "definition": "Candidates grouped by their stated university where available.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "marketplace",
+      "label": "Marketplace",
+      "metrics": [
+        {
+          "id": "candidate_employer_matches",
+          "label": "Candidate employer matches",
+          "definition": "Candidate and vacancy pairs with a recorded match.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "applications",
+          "label": "Applications",
+          "definition": "Applications recorded as sent for a vacancy.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "interviews",
+          "label": "Interviews",
+          "definition": "Recorded candidate interviews for vacancies.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "offers",
+          "label": "Offers",
+          "definition": "Recorded offers made for vacancies.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "verified_hires",
+          "label": "Verified hires",
+          "definition": "Hires supported by production verification evidence.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "active_hiring_partners",
+          "label": "Active hiring partners",
+          "definition": "Hiring partners with qualifying activity in the reporting period.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "repeat_employers",
+          "label": "Repeat employers",
+          "definition": "Employers that returned for another hiring cycle.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        }
+      ]
+    },
+    {
+      "id": "commercial",
+      "label": "Commercial",
+      "metrics": [
+        {
+          "id": "premium_subscriptions",
+          "label": "Premium subscriptions",
+          "definition": "Active paid candidate subscriptions.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "paid_conversion",
+          "label": "Paid conversion",
+          "definition": "Share of eligible accounts that converted to paid in the reporting period.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "subscription_revenue",
+          "label": "Subscription revenue",
+          "definition": "Recognized revenue from paid subscriptions.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "employer_placement_revenue",
+          "label": "Employer placement revenue",
+          "definition": "Recognized revenue from attributable employer placements.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "customer_acquisition_cost",
+          "label": "Customer acquisition cost",
+          "definition": "Acquisition spending per new customer in the reporting period.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "infrastructure_cost",
+          "label": "Infrastructure cost",
+          "definition": "Infrastructure spending for the reporting period.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        },
+        {
+          "id": "ai_cost_per_active_user",
+          "label": "AI cost per active user",
+          "definition": "AI service spending divided by active users in the reporting period.",
+          "value": null,
+          "verifiedAt": null,
+          "source": null
+        }
+      ]
+    }
+  ]
+}
