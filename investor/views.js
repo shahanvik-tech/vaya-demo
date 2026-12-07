@@ -26,7 +26,7 @@ export function shell(route, state, content, feedStep) {
   const title = route === 'script' ? 'Demo script' : route === 'metrics' ? 'Production metrics'
     : current === 1 ? 'Investor demo' : steps[current - 1]?.[0] ?? 'Investor demo';
   const subs = ['Pick a fictional candidate and check the facts we use.', 'One profile, many countries. Ranked, never locked in.', 'Same role, different routes. Rule-based, not a government decision.', 'Keep the roles worth a second look.', 'Draft tasks for your review. Nothing is sent.', 'Eight stages, from first look to hired.', 'An employer finds a candidate only after consent.', 'One verified hire, counted once, without names.'];
-  const sub = route === 'script' ? 'The exact click path for the live demo.' : route === 'metrics' ? 'Kept apart from the demo. Empty until verified.' : subs[current - 1] ?? subs[0];
+  const sub = route === 'script' ? 'The exact click path for the live demo.' : route === 'metrics' ? 'Kept apart from the demo. Supply figures come from a read-only production query. Demand and commercial are not yet verified.' : subs[current - 1] ?? subs[0];
   return `<div class="paper-sections app-page investor"><section class="section">
     <header class="board page-board"><div class="board-top"><span>VAYA / Investor demo</span><span>Fictional data</span></div>
     <svg class="stamp" viewBox="0 0 146 74" aria-hidden="true"><rect x="2" y="2" width="142" height="70" rx="9"/><rect x="7" y="7" width="132" height="60" rx="6"/><text x="73" y="35">VAYA · DEMO</text><text x="73" y="54">2026</text></svg>

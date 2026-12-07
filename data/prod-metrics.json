@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "status": "not yet verified",
-  "generatedAt": null,
-  "verifiedBy": null,
-  "note": "Another worker will supply verified production numbers. Until then every value reads not yet verified.",
+  "status": "supply verified",
+  "generatedAt": "2026-12-07T21:48:10Z",
+  "verifiedBy": "Read-only query on production D1 after all 50 enabled feeds completed one scheduled cycle",
+  "note": "Supply counts are verified from production. Demand, marketplace and commercial figures are not yet verified. No demo or fictional activity is included.",
   "groups": [
     {
       "id": "supply",
@@ -12,74 +12,74 @@
         {
           "id": "active_jobs",
           "label": "Total active jobs",
-          "definition": "Open job listings in the production index.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Open job listings in the production index: active, last seen by their feed within 14 days, from an enabled employer feed.",
+          "value": 409,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "unique_employers",
           "label": "Unique employers",
           "definition": "Distinct employers associated with active listings.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "value": 40,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "live_employer_feeds",
           "label": "Live employer feeds",
-          "definition": "Employer feeds currently syncing into production.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Employer feeds currently syncing into production. Latest run: 45 ok, 5 empty (responded, no jobs in our countries), 0 failing. All 50 enabled feeds ran at least once between 2:45 and 3:45 PM CT.",
+          "value": "45 of 50 enabled feeds healthy",
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "jobs_by_country",
           "label": "Jobs by country",
-          "definition": "Active listings grouped by destination country.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Active listings grouped by destination country. Countries with no active listings are not listed.",
+          "value": "UK 65, India 56, Canada 54, Spain 29, Germany 28, Ireland 25, Singapore 25, France 24, Mexico 24, Japan 16, Netherlands 16, New Zealand 15, Australia 14, Portugal 8, Poland 4, UAE 3, China 3",
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "internship_vs_full_time",
           "label": "Internship vs full-time",
-          "definition": "Active listings grouped by employment type.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Active listings grouped by employment type, based on keywords in the posting title and text. Most postings do not say.",
+          "value": "Internship 34, graduate 20, full-time 38, unknown 317",
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "explicit_sponsorship",
           "label": "Explicit sponsorship listings",
-          "definition": "Active listings that explicitly offer sponsorship.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Active listings that explicitly offer sponsorship. The posting-text classifier is being tuned, so this may undercount.",
+          "value": 0,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "historical_sponsorship",
           "label": "Historically sponsorship-friendly employers",
-          "definition": "Employers with documented prior international hires.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Employers with documented prior international hires. No verified sponsorship evidence has been loaded yet.",
+          "value": 0,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "unknown_sponsorship",
           "label": "Unknown sponsorship listings",
-          "definition": "Active listings without enough evidence to classify sponsorship.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "definition": "Active listings without enough evidence to classify sponsorship. All active listings are unknown today because the posting-text classifier is being tuned.",
+          "value": 409,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         },
         {
           "id": "refreshed_24h",
           "label": "Listings refreshed in last 24 hours",
           "definition": "Active listings refreshed within the latest 24-hour reporting window.",
-          "value": null,
-          "verifiedAt": null,
-          "source": null
+          "value": 409,
+          "verifiedAt": "2026-12-07T21:48:10Z",
+          "source": "VAYA production D1, read-only query"
         }
       ]
     },

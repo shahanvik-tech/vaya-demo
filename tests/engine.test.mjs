@@ -90,13 +90,20 @@ test('mobility counts only consented employer-confirmed aggregate records', () =
 
 test('production metric values require both source and timestamp', () => {
   const input = JSON.parse(readFileSync(new URL('../data/prod-metrics.json', import.meta.url), 'utf8'));
-  assert.ok(input.groups.every(group => group.metrics.every(metric => metric.value === null)));
-  const [unverified, verified] = input.groups[0].metrics;
+  const group = (id) => input.groups.find(g => g.id === id).metrics;
+  for (const metric of group('supply')) {
+    assert.ok(metric.value !== null && metric.verifiedAt && metric.source, `${metric.id} needs a value, timestamp and source`);
+    assert.equal(metric.source, 'VAYA production D1, read-only query');
+  }
+  for (const id of ['demand', 'marketplace', 'commercial']) {
+    assert.ok(group(id).every(metric => metric.value === null), `${id} must stay empty until verified`);
+  }
+  const [unverified, verified] = structuredClone(group('demand'));
   unverified.value = 99;
   verified.value = 0;
   verified.verifiedAt = '2026-12-01';
   verified.source = 'Verified export';
-  const [first, second] = metricGroups(input)[0].metrics;
+  const [first, second] = metricGroups({ schemaVersion: 1, groups: [{ id: 'demand', metrics: [unverified, verified] }] })[0].metrics;
   assert.equal(first.value, 'Not yet verified');
   assert.equal(second.value, 0);
   assert.equal(metricGroups({ schemaVersion: 2 }), null);
