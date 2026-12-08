@@ -6,8 +6,8 @@ export const notice = 'General info, not legal advice.';
 export const clean = (value) => String(value ?? '').replace(/[–—]/g, ' to ').replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 }[char]));
-export const official = (url, label = 'Official source') =>
-  `<a class="official" href="${clean(url)}" target="_blank" rel="noopener noreferrer">${clean(label)} <span aria-hidden="true">↗</span></a>`;
+export const official = (url, label = 'Official source', buttonStyle = false) =>
+  `<a class="official${buttonStyle ? ' button' : ''}" href="${clean(url)}" target="_blank" rel="noopener noreferrer">${clean(label)} <span aria-hidden="true">↗</span></a>`;
 export const codeTag = (code) => `<span class="tag">${code}</span>`;
 export const salary = (floor) => floor ? `${floor.currency} ${floor.amount.toLocaleString('en-US')} / ${floor.period}` : 'Check official criteria';
 export const options = (items) => items.map(([value, label]) => `<option value="${clean(value)}">${clean(label)}</option>`).join('');
@@ -69,9 +69,9 @@ export function jobCard(j) {
   </article>`;
 }
 
-function row(id, kicker, title, description, cards) {
+export function row(id, kicker, title, description, cards) {
   return `<section class="section reveal" id="${id}" aria-labelledby="${id}-title">
-    <div class="section-head"><div><p class="kicker">${kicker}</p><h2 class="section-title" id="${id}-title">${title}</h2><p>${description}</p></div>
+    <div class="section-head"><div>${kicker ? `<p class="kicker">${kicker}</p>` : ''}<h2 class="section-title" id="${id}-title">${title}</h2><p>${description}</p></div>
       <div class="row-controls"><button type="button" class="button" data-slide="-1" aria-label="Scroll ${title.toLowerCase()} left" aria-controls="${id}-row">${arrow(false)}</button>
       <button type="button" class="button" data-slide="1" aria-label="Scroll ${title.toLowerCase()} right" aria-controls="${id}-row">${arrow(true)}</button></div>
     </div>
@@ -82,14 +82,15 @@ function row(id, kicker, title, description, cards) {
 export function home() {
   return `<section class="hero" aria-labelledby="hero-title">
     <div class="board">
-      <div class="board-top"><span>VAYA / Departures</span><span>12 destinations</span></div>
+      <div class="board-top"><span>VAYA / Departures</span><span>Live jobs in 17 countries</span></div>
       <div class="board-message">
         <h1 id="hero-title">Your first job abroad, visa route included.</h1>
-        <p class="hero-note">VAYA finds open roles in 12 countries and shows you the work visa route that usually goes with each one, so you know what the move takes before you apply.</p>
+        <p class="hero-note">Explore live jobs in 17 countries and use sourced visa guides to see what a move could take before you apply.</p>
         <div class="hero-actions">
           <a class="button primary" href="#/match"><small>Find a visa route</small>Check my options <span aria-hidden="true">↗</span></a>
           <a class="button" href="#/jobs"><small>Explore open roles</small>Browse jobs <span aria-hidden="true">↗</span></a>
         </div>
+        <p class="home-planning"><a href="#/support">Immigration support →</a> <a href="#/trends">Where talent is in demand →</a></p>
       </div>
       <div class="departures" aria-hidden="true">
         <div class="departure-head">${['Time', 'To', 'City', 'Route', 'Status'].map(label => `<span>${label}</span>`).join('')}</div>
@@ -101,13 +102,14 @@ export function home() {
   <div class="boarding-strip">
     <span class="boarding-label">Now boarding</span>
     <div class="boarding-window" aria-hidden="true"><div class="boarding-track">
-      ${Array.from({length: 2}, () => `<span>${['GB', 'DE', 'SG', 'JP', 'AE', 'MX'].map(code => {
+      <span>${['GB', 'DE', 'SG', 'JP', 'AE', 'MX'].map(code => {
         const d = countryDossiers[code];
         return `${clean(d.cities[0])} · ${clean(d.route)}`;
-      }).join(' &nbsp; / &nbsp; ')} &nbsp; / &nbsp; </span>`).join('')}
+      }).join(' &nbsp; / &nbsp; ')}</span>
     </div></div>
   </div>
   <div class="paper-sections home-sections">
+    <div id="live-content" class="home-live"></div>
     ${row('countries', '01 / Destinations', 'Countries we cover', 'Start with the main work route in each destination. ' + notice, countries.map(countryCard).join(''))}
     ${flight}
     <section class="section reveal" id="how"><p class="kicker section-kicker">02 / The process</p><h2 class="section-title">How it works</h2>
@@ -116,14 +118,14 @@ export function home() {
     </section>
     <section class="section reveal" id="match"><p class="kicker section-kicker">03 / Route check</p><h2 class="section-title">Where can I actually go?</h2>${matcher()}</section>
     ${flight}
-    ${row('roles', '04 / Departures', 'Roles you can explore', 'Open roles across 12 countries.', jobs.slice(0, 12).map(jobCard).join(''))}
+    ${row('roles', '04 / Departures', 'Demo roles you can explore', 'Illustrative roles that show how VAYA works.', jobs.slice(0, 12).map(jobCard).join(''))}
     <section class="section reveal" id="faq"><p class="kicker section-kicker">05 / Before you go</p><h2 class="section-title">FAQ</h2><div class="frame faq"><p>About the live VAYA product</p>
       ${faq.map(([q, a], i) => `<details><summary>${clean(q)}</summary><p>${clean(a)}${i === 0 ? ' <a href="#/countries">Find official sources in the country guides.</a>' : ''}</p></details>`).join('')}
     </div></section>
   </div>`;
 }
 
-function page(title, description, body, boardTop, decoration = '') {
+export function page(title, description, body, boardTop, decoration = '') {
   return `<div class="paper-sections app-page"><section class="section">
     ${boardTop ? `<header class="board page-board">
       <div class="board-top"><span>${boardTop[0]}</span><span>${boardTop[1]}</span></div>${decoration}
@@ -154,7 +156,7 @@ export function matcher() {
 
 export const matchPage = () => page('Check my options', 'Find visa routes worth checking for your first job abroad.', matcher());
 export const countriesPage = () => page('Countries we cover', notice + ' Open a country guide to check the route and its official sources.',
-  `<div class="card-grid">${countries.map(countryCard).join('')}</div>`);
+  `<div id="live-content"></div><div class="card-grid">${countries.map(countryCard).join('')}</div>`);
 
 export function floors(d) {
   if (!d.floor) return `<p>Check the official guidance for salary and other criteria.</p>${official(d.sources[0].url)}`;
@@ -168,8 +170,9 @@ function sources(d) {
   return `<ul class="sources">${d.sources.map(({url, label}) => `<li>${official(url, label)}</li>`).join('')}</ul>`;
 }
 
-export function guide(d) {
+export function guide(d, extra = '') {
   return page(clean(d.name), `${clean(d.cities.join(' · '))} · ${notice}`, `
+    ${extra}
     <div class="guide-grid">
       <article class="frame info-panel"><h2>${clean(d.route)}</h2><p>${clean(d.summary)}</p>
         <p><strong>Alternate route</strong><br>${clean(d.alternate)}</p>
@@ -183,21 +186,25 @@ export function guide(d) {
         <p class="meta">Reviewed <time datetime="${d.reviewedOn}">${d.reviewedOn}</time> · ${notice}</p>
         ${button('#/jobs?country=' + d.code, 'Browse jobs →', true)}
       </article>
-    </div>`, [`VAYA / ${d.code} · ${clean(d.coordinates)}`, `${clean(d.cities[0])} · ${clock(d)}`], stamp);
+    </div><div id="live-content"></div>`, [`VAYA / ${d.code} · ${clean(d.coordinates)}`, `${clean(d.cities[0])} · ${clock(d)}`], stamp);
 }
 
 export function jobsPage() {
-  return page('Job board', 'Explore 30 roles across 12 countries.', `
-    <form class="frame filters" id="job-filters" role="search" aria-label="Filter jobs">
-      <label>Search<input type="search" name="query" placeholder="Role, employer or city"></label>
-      <label>Country<select name="country"><option value="">All countries</option>${countryOptions}</select></label>
-      <label>Role track<select name="track"><option value="">All tracks</option>${options(tracks.map(t => [t, t]))}</select></label>
-      <label class="check"><input type="checkbox" name="sponsorship"> Sponsorship stated</label>
-      <label class="check"><input type="checkbox" name="entry"> Entry-level</label>
-      <button class="button" type="reset">Clear filters</button>
-    </form>
-    <p id="job-count" class="results-count" role="status"></p>
-    <div class="table-frame frame"><table class="job-table"><thead><tr><th scope="col">Role / employer</th><th scope="col">Location</th><th scope="col">Track</th><th scope="col">Sponsorship</th></tr></thead><tbody id="job-results"></tbody></table></div>`, ['VAYA / Jobs', `${jobs.length} listings`]);
+  return page('Job board', 'Search public employer postings by destination and role.', `
+    <section class="v4-block"><h2>Live postings</h2><div id="live-content"></div></section>
+    <section class="v4-block demo-listings"><h2>Demo listings</h2>
+      <p>Illustrative companies that show how the board and tracker work. Real openings are in Live postings above.</p>
+      <form class="frame filters" id="job-filters" role="search" aria-label="Filter demo listings">
+        <label>Search<input type="search" name="query" placeholder="Role, employer or city"></label>
+        <label>Country<select name="country"><option value="">All countries</option>${countryOptions}</select></label>
+        <label>Role track<select name="track"><option value="">All tracks</option>${options(tracks.map(t => [t, t]))}</select></label>
+        <label class="check"><input type="checkbox" name="sponsorship"> Sponsorship stated</label>
+        <label class="check"><input type="checkbox" name="entry"> Entry-level</label>
+        <button class="button" type="reset">Clear filters</button>
+      </form>
+      <p id="job-count" class="results-count" role="status"></p>
+      <div class="table-frame frame"><table class="job-table"><thead><tr><th scope="col">Role / employer</th><th scope="col">Location</th><th scope="col">Track</th><th scope="col">Sponsorship</th></tr></thead><tbody id="job-results"></tbody></table></div>
+    </section>`);
 }
 
 export function jobDetail(j) {

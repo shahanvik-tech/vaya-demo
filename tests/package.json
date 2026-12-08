@@ -1,1 +1,1 @@
-{ "private": true, "main": "./engine.test.mjs" }
+{ "private": true, "main": "./index.mjs" }

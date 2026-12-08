@@ -1,22 +1,11 @@
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 export function playIntro() {
-  if (reduced.matches) return;
-  const force = new URLSearchParams(location.search).get('intro') === '1';
-  try {
-    if (!force && sessionStorage.getItem('vaya-intro')) return;
-    sessionStorage.setItem('vaya-intro', '1');
-  } catch {
-    if (!force) return;
-  }
+  if (reduced.matches || new URLSearchParams(location.search).get('intro') !== '1') return;
 
   const intro = document.createElement('div');
   intro.className = 'intro';
-  intro.innerHTML = `<div class="intro-word" aria-hidden="true"><span>VAYA</span>
-    ${Array.from({length: 40}, (_, index) => {
-      const center = (index + .5) / 40;
-      return `<i style="--left:${index * 2.5}%;--right:${(39 - index) * 2.5}%;--center:${center * 100}%;--drift:${(center - .5) * 39}vw;--lift:${(index % 7 - 3) * 2.6}vh;--delay:${index * 5}ms">VAYA</i>`;
-    }).join('')}</div><button class="button intro-skip" type="button">Skip intro</button>`;
+  intro.innerHTML = '<div class="intro-word" aria-hidden="true">VAYA</div><button class="button intro-skip" type="button">Skip intro</button>';
   const background = [...document.body.children];
   const previous = document.activeElement;
   function close() {
@@ -40,7 +29,7 @@ export function playIntro() {
   reduced.addEventListener('change', close);
   document.body.append(intro);
   intro.querySelector('button').focus({preventScroll: true});
-  const timer = setTimeout(close, 2000);
+  const timer = setTimeout(close, 880);
 }
 
 const departures = [
@@ -94,21 +83,6 @@ export function activateMotion(main) {
     flipTimer = setInterval(() => { if (!document.hidden && !reduced.matches) flip(); }, 4000);
   }
 
-  const elements = [...main.querySelectorAll('.reveal')].filter(node => node.getBoundingClientRect().top > innerHeight);
-  let observer;
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -40px', threshold: 0 });
-    elements.forEach(node => {
-      node.classList.add('reveal-pending');
-      observer.observe(node);
-    });
-  }
   const flights = [...main.querySelectorAll('.flight')].map(svg => {
     const path = svg.querySelector('.flight-path');
     return {svg, path, length: path.getTotalLength(), plane: svg.querySelector('.plane')};
@@ -138,7 +112,6 @@ export function activateMotion(main) {
   return () => {
     stopClocks();
     clearInterval(flipTimer);
-    observer?.disconnect();
     cancelAnimationFrame(frame);
     window.removeEventListener('scroll', schedule);
     window.removeEventListener('resize', schedule);

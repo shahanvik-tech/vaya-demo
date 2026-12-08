@@ -5,6 +5,11 @@ import {
   notice, clean, official, codeTag, salary, home, matchPage, countriesPage, guide,
   jobsPage, jobDetail, assistantView, prompts, stages, trackerView, missing, worldClock,
 } from './views.js';
+import { countryStats, loadLiveJobs } from './data/live.js';
+import {
+  homeLive, countriesLive, guideLive, setupLiveBoard, goldenContent, goldenPage,
+  trendsPage, trendsLive, supportPage, setupSupport, showSpotlight,
+} from './live-views.js';
 import { reduced, playIntro, activateMotion, activateClocks } from './motion.js';
 
 const main = document.querySelector('main');
@@ -343,12 +348,12 @@ function setupAssistant(params) {
   return () => typing?.cancel();
 }
 
-function setupRows() {
+function setupRows(container) {
   const scroll = (row, sign) => row.scrollBy({
     left: (row.firstElementChild.offsetWidth + parseFloat(getComputedStyle(row).columnGap)) * sign,
     behavior: reduced.matches ? 'instant' : 'smooth',
   });
-  document.querySelectorAll('[data-slide]').forEach(control => {
+  container.querySelectorAll('[data-slide]').forEach(control => {
     const row = document.getElementById(control.getAttribute('aria-controls'));
     control.addEventListener('click', () => {
       const sign = Number(control.dataset.slide);
@@ -361,7 +366,7 @@ function setupRows() {
       }
     });
   });
-  document.querySelectorAll('.carousel').forEach(row => row.addEventListener('keydown', event => {
+  container.querySelectorAll('.carousel').forEach(row => row.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
     if (event.key === 'Home' || event.key === 'End') {
@@ -378,8 +383,6 @@ function setupRows() {
 
 let lastRoute;
 let stopMotion = () => {};
-let transition;
-let cancelFallback = () => {};
 let stopAssistant = () => {};
 function render(focus = true) {
   const hash = location.hash || '#/';
@@ -387,71 +390,75 @@ function render(focus = true) {
   if (hash === lastRoute) return;
   const [path, query] = hash.slice(2).split('?');
   const [section, id] = path.split('/');
+  const params = new URLSearchParams(query);
   const country = Object.hasOwn(countryDossiers, id) ? countryDossiers[id] : null;
   const job = id ? findJob(id) : null;
   const initial = lastRoute === undefined;
+  const supportSelection = section === 'support' && ['support-country', 'support-route'].includes(document.activeElement.id)
+    ? document.activeElement.id : null;
   lastRoute = hash;
-  function update() {
-    if (hash !== lastRoute) return;
-    stopMotion();
-    stopAssistant();
-    stopAssistant = () => {};
-    let markup;
-    if (!section) markup = home();
-    else if (section === 'countries') markup = id ? country ? guide(country) : missing() : countriesPage();
-    else if (section === 'jobs') markup = id ? job ? jobDetail(job) : missing() : jobsPage();
-    else if (section === 'assistant') markup = assistantView();
-    else if (section === 'tracker') markup = trackerView();
-    else if (section === 'match') markup = matchPage();
-    else if (section === 'investor') markup = renderInvestor(id, new URLSearchParams(query).get('step'));
-    else markup = missing();
-    main.innerHTML = markup;
-    const heading = main.querySelector('h1');
-    document.title = section ? `${heading.textContent} | VAYA` : 'VAYA | Your first job abroad';
-    nav.querySelectorAll('a').forEach(link => {
-      if (link.hash === '#/' + section) link.setAttribute('aria-current', 'page');
-      else link.removeAttribute('aria-current');
-    });
-    setMenu(false);
-    if (!initial) window.scrollTo(0, 0);
-    if (focus && !initial) {
-      heading.tabIndex = -1;
-      heading.focus({preventScroll: true});
-    }
-    if (main.querySelector('#matcher')) setupMatcher();
-    if (main.querySelector('#job-filters')) setupJobs(new URLSearchParams(query));
-    if (main.querySelector('#kanban')) setupTracker();
-    if (main.querySelector('#chat-form')) stopAssistant = setupAssistant(new URLSearchParams(query));
-    if (main.querySelector('#save-job')) setupSave(job);
-    if (section === 'investor') setupInvestor(main, id);
-    else setupRows();
-    stopMotion = activateMotion(main);
+
+  stopMotion();
+  stopAssistant();
+  stopAssistant = () => {};
+  let markup;
+  if (!section) markup = home();
+  else if (section === 'countries') markup = id ? country ? guide(country, id === 'AE' ? goldenContent() : '') : missing() : countriesPage();
+  else if (section === 'jobs') markup = id ? job ? jobDetail(job) : missing() : jobsPage();
+  else if (section === 'assistant') markup = assistantView();
+  else if (section === 'tracker') markup = trackerView();
+  else if (section === 'match') markup = matchPage();
+  else if (section === 'trends') markup = trendsPage();
+  else if (section === 'visa' && id === 'uae-golden') markup = goldenPage();
+  else if (section === 'support') markup = supportPage(params);
+  else if (section === 'investor') markup = renderInvestor(id, params.get('step'));
+  else markup = missing();
+
+  main.innerHTML = markup;
+  const heading = main.querySelector('h1');
+  document.title = section ? `${heading.textContent} | VAYA` : 'VAYA | Your first job abroad';
+  nav.querySelectorAll('a').forEach(link => {
+    if (link.hash === '#/' + section) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  setMenu(false);
+  if (!initial && !supportSelection) window.scrollTo(0, 0);
+  if (focus && !initial) {
+    heading.tabIndex = -1;
+    (supportSelection ? document.getElementById(supportSelection) : heading).focus({preventScroll: true});
   }
-  transition?.skipTransition();
-  cancelFallback();
-  if (initial || reduced.matches) {
-    update();
-  } else if (document.startViewTransition) {
-    transition = document.startViewTransition(update);
-  } else {
-    const veil = document.createElement('div');
-    veil.className = 'route-veil';
-    veil.setAttribute('aria-hidden', 'true');
-    document.body.append(veil);
-    const fade = veil.animate([
-      {opacity: 0}, {opacity: 1, offset: .43}, {opacity: 1, offset: .47}, {opacity: 0},
-    ], {duration: 350, fill: 'both'});
-    const timer = setTimeout(() => {
-      update();
-      main.animate([{transform: 'scale(.988)'}, {transform: 'scale(1)'}],
-        {duration: 185, easing: 'ease-out'});
-    }, 151);
-    cancelFallback = () => {
-      clearTimeout(timer);
-      fade.cancel();
-      veil.remove();
-    };
-    fade.onfinish = cancelFallback;
+  if (main.querySelector('#matcher')) setupMatcher();
+  if (main.querySelector('#job-filters')) setupJobs(params);
+  if (main.querySelector('#kanban')) setupTracker();
+  if (main.querySelector('#chat-form')) stopAssistant = setupAssistant(params);
+  if (main.querySelector('#save-job')) setupSave(job);
+  if (section === 'support') setupSupport(main, params);
+  if (section === 'trends') {
+    const field = main.querySelector('#trend-field');
+    field.addEventListener('change', () => {
+      main.querySelectorAll('[data-field]').forEach(item => {
+        item.hidden = Boolean(field.value && field.value !== item.dataset.field);
+      });
+    });
+  }
+  if (section === 'investor') setupInvestor(main, id);
+  else setupRows(main);
+  stopMotion = activateMotion(main);
+
+  const live = main.querySelector('#live-content');
+  if (live) {
+    live.innerHTML = '<p class="meta live-loading" role="status">Loading the live postings snapshot…</p>';
+    loadLiveJobs().then(data => {
+      if (!live.isConnected) return;
+      const stats = countryStats(data);
+      if (!section) live.innerHTML = homeLive(data);
+      else if (section === 'countries') live.innerHTML = country ? guideLive(country, data, stats) : countriesLive(stats);
+      else if (section === 'jobs') setupLiveBoard(live, data, stats, params);
+      else if (section === 'trends') live.innerHTML = trendsLive(live, data, stats);
+      setupRows(live);
+    }).catch(() => {
+      if (live.isConnected) live.innerHTML = '<p class="meta live-loading" role="status">Live postings are unavailable. Reload this page to try again.</p>';
+    });
   }
 }
 
@@ -468,6 +475,16 @@ document.querySelector('.site-header').addEventListener('click', event => {
     main.focus({preventScroll: true});
   }
 });
-window.addEventListener('hashchange', () => render());
+function maybeSpotlight(allowIntro = false) {
+  if (location.hash.startsWith('#/investor')) return;
+  loadLiveJobs().then(data => showSpotlight(countryStats(data)), () => showSpotlight([])).then(shown => {
+    if (allowIntro && !shown && !location.hash.startsWith('#/investor')) playIntro();
+  });
+}
+
+window.addEventListener('hashchange', () => {
+  render();
+  maybeSpotlight();
+});
 render(false);
-playIntro();
+maybeSpotlight(true);
