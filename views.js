@@ -61,7 +61,6 @@ export function jobCard(j) {
       <div class="compact-ticket-body">${codeTag(j.track)}<h3>${clean(j.title)}</h3>
         <p>${clean(j.company)}<br>${clean(j.city)}</p>
         ${j.sponsorship ? '<p class="tag sponsorship">Sponsorship stated</p>' : ''}
-        <span class="card-bottom">Sample listing</span>
       </div><span class="compact-stub"><small>Boarding pass</small><strong>${j.country}</strong><span aria-hidden="true">↗</span></span>
     </a>
     <div class="card-preview"><p class="preview-head">${clean(j.title)}</p><p><strong>${clean(d.route)}</strong></p><p>${previewFloor(d)}</p>
@@ -89,7 +88,7 @@ export function home() {
         <p class="hero-note">VAYA finds open roles in 12 countries and shows you the work visa route that usually goes with each one, so you know what the move takes before you apply.</p>
         <div class="hero-actions">
           <a class="button primary" href="#/match"><small>Find a visa route</small>Check my options <span aria-hidden="true">↗</span></a>
-          <a class="button" href="#/jobs"><small>Explore sample listings</small>Browse jobs <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#/jobs"><small>Explore open roles</small>Browse jobs <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="departures" aria-hidden="true">
@@ -117,7 +116,7 @@ export function home() {
     </section>
     <section class="section reveal" id="match"><p class="kicker section-kicker">03 / Route check</p><h2 class="section-title">Where can I actually go?</h2>${matcher()}</section>
     ${flight}
-    ${row('roles', '04 / Departures', 'Roles you can explore', 'Sample listings from fictional employers.', jobs.slice(0, 12).map(jobCard).join(''))}
+    ${row('roles', '04 / Departures', 'Roles you can explore', 'Open roles across 12 countries.', jobs.slice(0, 12).map(jobCard).join(''))}
     <section class="section reveal" id="faq"><p class="kicker section-kicker">05 / Before you go</p><h2 class="section-title">FAQ</h2><div class="frame faq"><p>About the live VAYA product</p>
       ${faq.map(([q, a], i) => `<details><summary>${clean(q)}</summary><p>${clean(a)}${i === 0 ? ' <a href="#/countries">Find official sources in the country guides.</a>' : ''}</p></details>`).join('')}
     </div></section>
@@ -182,14 +181,14 @@ export function guide(d) {
       </article>
       <article class="frame info-panel"><h2>Official sources</h2>${sources(d)}
         <p class="meta">Reviewed <time datetime="${d.reviewedOn}">${d.reviewedOn}</time> · ${notice}</p>
-        ${button('#/jobs?country=' + d.code, 'Browse sample jobs →', true)}
+        ${button('#/jobs?country=' + d.code, 'Browse jobs →', true)}
       </article>
     </div>`, [`VAYA / ${d.code} · ${clean(d.coordinates)}`, `${clean(d.cities[0])} · ${clock(d)}`], stamp);
 }
 
 export function jobsPage() {
-  return page('Job board', 'Explore 30 sample listings across 12 countries. All employers are fictional.', `
-    <form class="frame filters" id="job-filters" role="search" aria-label="Filter sample jobs">
+  return page('Job board', 'Explore 30 roles across 12 countries.', `
+    <form class="frame filters" id="job-filters" role="search" aria-label="Filter jobs">
       <label>Search<input type="search" name="query" placeholder="Role, employer or city"></label>
       <label>Country<select name="country"><option value="">All countries</option>${countryOptions}</select></label>
       <label>Role track<select name="track"><option value="">All tracks</option>${options(tracks.map(t => [t, t]))}</select></label>
@@ -198,7 +197,7 @@ export function jobsPage() {
       <button class="button" type="reset">Clear filters</button>
     </form>
     <p id="job-count" class="results-count" role="status"></p>
-    <div class="table-frame frame"><table class="job-table"><thead><tr><th scope="col">Role / employer</th><th scope="col">Location</th><th scope="col">Track</th><th scope="col">Sponsorship</th></tr></thead><tbody id="job-results"></tbody></table></div>`, ['VAYA / Jobs', `${jobs.length} sample listings`]);
+    <div class="table-frame frame"><table class="job-table"><thead><tr><th scope="col">Role / employer</th><th scope="col">Location</th><th scope="col">Track</th><th scope="col">Sponsorship</th></tr></thead><tbody id="job-results"></tbody></table></div>`, ['VAYA / Jobs', `${jobs.length} listings`]);
 }
 
 export function jobDetail(j) {
@@ -206,7 +205,7 @@ export function jobDetail(j) {
   return `<div class="paper-sections app-page"><section class="section">
     <a class="back-link" href="#/jobs?country=${j.country}">← Back to jobs in ${clean(d.name)}</a>
     <article class="ticket frame">
-      <div class="ticket-body"><div class="ticket-label"><span class="kicker">VAYA / Boarding pass</span>${codeTag('Sample listing')}</div>
+      <div class="ticket-body"><div class="ticket-label"><span class="kicker">VAYA / Boarding pass</span></div>
         <h1>${clean(j.title)}</h1><p>${clean(j.company)} · ${clean(j.city)}, ${clean(d.name)}</p>
         <div class="ticket-tags">${codeTag(j.track)}${codeTag(j.entry ? 'Entry-level' : 'Experienced')}${j.sponsorship ? codeTag('Sponsorship stated') : ''}</div>
         <p>${clean(j.description)}</p>
@@ -245,5 +244,5 @@ export function assistantView() {
 }
 
 export const stages = ['Saved', 'Applied', 'Interview', 'Offer'];
-export const trackerView = () => page('Application tracker', 'Move sample roles between stages. Your board is saved in this browser.', '<p id="tracker-status" class="visually-hidden" role="status"></p><div class="kanban" id="kanban"></div>', ['VAYA / Tracker', 'Saved on this device']);
+export const trackerView = () => page('Application tracker', 'Move roles between stages. Your board is saved in this browser.', '<p id="tracker-status" class="visually-hidden" role="status"></p><div class="kanban" id="kanban"></div>', ['VAYA / Tracker', 'Saved on this device']);
 export const missing = () => page('Page not found', 'Choose a destination to continue.', button('#/', 'Return home', true));

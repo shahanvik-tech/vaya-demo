@@ -76,7 +76,7 @@ function renderTracker(focusId, message) {
     return `<section class="lane" data-stage="${index}" aria-labelledby="stage-${index}">
       <h2 id="stage-${index}">${stage}<span>${cards.length}</span></h2>
       ${cards.map(job => `<article class="frame tracker-card" draggable="true" data-card="${job.id}">
-        ${codeTag(job.country)} <span class="meta">Sample listing</span>
+        ${codeTag(job.country)}
         <h3><a href="#/jobs/${job.id}">${clean(job.title)}</a></h3><p>${clean(job.company)}</p>
         <div class="tracker-actions">${index > 0 ? moveButton(job, index - 1, '←', stages[index - 1]) : ''}
         ${index < stages.length - 1 ? moveButton(job, index + 1, '→', stages[index + 1]) : ''}</div>
@@ -172,11 +172,11 @@ function setupJobs(params) {
       (!values.has('sponsorship') || j.sponsorship) &&
       (!values.has('entry') || j.entry) &&
       `${j.title} ${j.company} ${j.city} ${countryDossiers[j.country].name} ${j.track}`.toLowerCase().includes(query));
-    document.getElementById('job-count').textContent = `${filtered.length} sample ${filtered.length === 1 ? 'listing' : 'listings'}`;
+    document.getElementById('job-count').textContent = `${filtered.length} ${filtered.length === 1 ? 'listing' : 'listings'}`;
     results.innerHTML = filtered.map(j => `<tr>
-      <th scope="row"><a href="#/jobs/${j.id}">${clean(j.title)}</a><span>${clean(j.company)} · Sample listing${j.entry ? ' · Entry-level' : ''}</span></th>
+      <th scope="row"><a href="#/jobs/${j.id}">${clean(j.title)}</a><span>${clean(j.company)}${j.entry ? ' · Entry-level' : ''}</span></th>
       <td>${codeTag(j.country)} ${clean(j.city)}</td><td>${clean(j.track)}</td><td>${j.sponsorship ? 'Stated' : 'Unspecified'}</td>
-    </tr>`).join('') || '<tr><td colspan="4">No sample roles match. Clear or change a filter.</td></tr>';
+    </tr>`).join('') || '<tr><td colspan="4">No roles match. Clear or change a filter.</td></tr>';
   }
   form.addEventListener('input', filter);
   form.addEventListener('reset', () => queueMicrotask(filter));
